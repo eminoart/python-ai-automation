@@ -1,0 +1,23 @@
+# macOS launchd: 터미널(zsh)에 한 줄씩 붙여 넣는다(# 줄은 설명)
+# 먼저 com.example.intern-daily.plist를 프로젝트 폴더(~/intern-automation)에
+# 두고, 그 안의 내이름 다섯 곳(경로 네 곳 + 설명 주석 한 곳)을 내 계정 이름
+# (터미널에서 whoami를 치면 나오는 이름)으로 바꾼다. ~는 plist 안에서 안 된다
+
+# 1. 등록: 프로젝트 폴더의 plist를 LaunchAgents 폴더로 복사하고 문법을 확인한 뒤 올린다
+mkdir -p ~/Library/LaunchAgents
+cp ~/intern-automation/com.example.intern-daily.plist ~/Library/LaunchAgents/
+plutil -lint ~/Library/LaunchAgents/com.example.intern-daily.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.intern-daily.plist
+
+# 2. 확인: 올라가 있는지, 마지막 종료 코드(last exit code)
+launchctl print gui/$(id -u)/com.example.intern-daily
+
+# 3. 지금 한 번 돌려 보기(9시를 기다리지 않고). 끝나면 log.txt를 본다
+launchctl kickstart gui/$(id -u)/com.example.intern-daily
+
+# 4. 지우기: 필요 없어지면 반드시 내리고 파일도 지운다
+launchctl bootout gui/$(id -u)/com.example.intern-daily
+rm ~/Library/LaunchAgents/com.example.intern-daily.plist
+
+# 고쳐서 다시 등록하려면: 프로젝트 폴더의 plist를 고친 뒤
+# 4. 지우기 → 1. 등록 순서로 한다

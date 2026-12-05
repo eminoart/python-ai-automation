@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 예약 이름(파일 이름과 같게) -->
+    <key>Label</key>
+    <string>com.example.intern-daily</string>
+    <!-- 가상환경 파이썬의 전체 경로와 daily.py의 전체 경로(내이름은 바꾼다) -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/내이름/intern-automation/.venv/bin/python</string>
+        <string>/Users/내이름/intern-automation/daily.py</string>
+    </array>
+    <!-- 시작 위치: 프로젝트 폴더 -->
+    <key>WorkingDirectory</key>
+    <string>/Users/내이름/intern-automation</string>
+    <!-- 매일 9시 0분 -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <!-- 오류 메시지를 남길 파일(조용히 실패하지 않게) -->
+    <key>StandardErrorPath</key>
+    <string>/Users/내이름/intern-automation/daily-error.txt</string>
+</dict>
+</plist>

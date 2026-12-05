@@ -1,0 +1,51 @@
+# %% 키 셀: 보안 비밀의 키로 제미나이에 연결한다(코랩에서만 동작)
+from google import genai
+from google.colab import userdata
+
+client = genai.Client(api_key=userdata.get("GEMINI_API_KEY"))
+
+# %% 설정 셀: 모델과 AI에게 넘길 숫자를 정한다
+# 여기를 바꾼다: 부를 모델 이름(모델이 없어지면 이 줄만 바꾼다)
+MODEL = "gemini-4-hydrogen"
+
+# 여기를 바꾼다: 4장 요약 파일의 담당자별 합계
+totals = {
+    "강민재": 2960000,
+    "김하늘": 4750000,
+    "문채원": 3570000,
+    "박서준": 6800000,
+    "서도윤": 2440000,
+    "오하린": 3230000,
+    "윤서아": 3060000,
+    "이수민": 2640000,
+    "정다은": 5880000,
+    "최유진": 2800000,
+    "한지호": 2950000,
+}
+total = sum(totals.values())
+skipped_file = "~$매출_영업2팀_2026-11.xlsx"
+
+# %% 함수 셀: 질문을 넣으면 제미나이의 답 글자를 돌려준다
+def ask_ai(prompt):
+    response = client.models.generate_content(
+        model=MODEL, contents=prompt
+    )
+    return response.text
+
+
+# %% 실행 셀: 숫자를 넘겨 세 줄 보고를 받는다
+# 담당자별 합계를 한 줄씩 글자로 만든다(\n은 줄 바꿈)
+numbers = ""
+for name in sorted(totals):
+    numbers += f"{name} {totals[name]:,}원\n"
+
+prompt = f"""아래 11월 매출 요약으로 팀장님께 보낼 보고를 세 줄로 써 주세요.
+숫자는 그대로 쓰고 새 숫자를 만들지 마세요.
+한 줄에 한 문장, ~습니다로 끝내 주세요.
+
+담당자별 합계
+{numbers}총합 {total:,}원
+열 수 없어 건너뛴 파일 {skipped_file}"""
+
+answer = ask_ai(prompt)
+print(answer)

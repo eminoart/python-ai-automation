@@ -1,0 +1,19 @@
+# Windows 작업 스케줄러: PowerShell에 한 줄씩 붙여 넣는다(# 줄은 설명)
+# 내이름 자리는 내 계정 폴더 이름으로 바꾼다(탐색기 C:\Users 아래 이름)
+# 계정 폴더 이름에 빈칸이 있으면 1번 명령 대신 작업 스케줄러 화면에서 등록한다
+# 명령 표기는 Microsoft Learn 영어판 schtasks 문서를 따른다
+
+# 1. 등록: 매일 09:00에 가상환경 파이썬으로 daily.py를 실행한다
+schtasks /create /tn intern-daily /sc daily /st 09:00 /tr "C:\Users\내이름\intern-automation\.venv\Scripts\python.exe C:\Users\내이름\intern-automation\daily.py"
+
+# 2. 확인: 다음 실행 시각·마지막 실행 결과(Last Result 0이면 성공)
+schtasks /query /tn intern-daily /v /fo list
+
+# 3. 지금 한 번 돌려 보기(9시를 기다리지 않고). 끝나면 log.txt를 본다
+schtasks /run /tn intern-daily
+
+# 4. 지우기: 필요 없어지면 반드시 지운다
+schtasks /delete /tn intern-daily /f
+
+# 고쳐서 다시 등록하려면: 4. 지우기 → 1. 등록 순서로 한다
+# (또는 1번 명령 끝에 /f를 붙인다: 같은 이름의 작업이 있어도 경고 없이 새로 만든다)

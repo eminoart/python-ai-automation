@@ -1,0 +1,10 @@
+# 샘플 자료는 줄바꿈을 바꾸지 않는다(어느 OS에서 받아도 파일 크기가 책과 같게)
+ch*/공유폴더/** -text
+ch*/공문폴더/** -text
+ch*/콘텐츠폴더/** -text
+ch*/팀별매출/** -text
+# 엑셀 샘플(장 폴더 바로 아래)도 바이트 그대로 둔다
+ch*/*.xlsx -text
+# 프로젝트 폴더(8장부터) 안의 샘플도 바이트 그대로 둔다
+ch*/intern-automation/*.xlsx -text
+ch*/intern-automation/*.docx -text

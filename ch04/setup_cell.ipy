@@ -1,0 +1,16 @@
+# 책의 샘플 자료와 정답 코드를 내려받는다
+!git clone https://github.com/eminoart/python-ai-automation.git
+# 책과 같은 버전의 라이브러리를 설치한다
+!pip install -q pandas==3.1.2 google-genai==3.7.0 openpyxl==3.1.5
+# 샘플 자료를 받았는지 확인한다
+from pathlib import Path
+if Path("/content/python-ai-automation").exists():
+    print("샘플 폴더: 있음")
+else:
+    print("샘플 폴더: 없음(받기 실패, 위쪽 fatal: 줄을 확인)")
+# 설치된 버전을 출력한다(책과 같은 숫자면 설치 성공)
+from importlib.metadata import version
+print("pandas", version("pandas"))
+print("google-genai", version("google-genai"))
+print("openpyxl", version("openpyxl"))
+print("준비 끝")
