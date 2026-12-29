@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 줄씩 읽는 AI 파이썬 업무 자동화 — 실습</title>
+<meta name="description" content="코딩 처음인 비전공 신입이 제미나이와 만드는 첫 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root { --p:#7a5af5; --pl:#efeafe; --ink:#0d1b3a; --mute:#5b6478; --line:#e6e3f0 }
+* { box-sizing:border-box }
+body { margin:0; font-family:Pretendard,system-ui,sans-serif; color:var(--ink); background:#fff; line-height:1.65; word-break:keep-all }
+a { color:var(--p) }
+.wrap { max-width:1040px; margin:0 auto; padding:0 20px }
+header { border-left:10px solid var(--p); }
+.hero { display:grid; grid-template-columns:1fr 260px; gap:40px; align-items:center; padding:56px 20px 40px }
+.hero .bar { width:44px; height:4px; background:var(--p); margin-bottom:18px }
+.hero h1 { font-size:34px; line-height:1.3; margin:0 0 12px; font-weight:800 }
+.hero h1 em { font-style:normal; color:var(--p) }
+.hero .sub { color:var(--mute); margin:0 0 6px; font-size:17px }
+.hero .by { margin:0 0 22px; font-size:15px }
+.hero img { width:100%; border-radius:6px; box-shadow:0 10px 30px rgba(13,27,58,.15) }
+.cta a { display:inline-block; margin:0 8px 8px 0; padding:11px 18px; border-radius:8px; text-decoration:none; font-weight:700 }
+.b1 { background:var(--p); color:#fff !important }
+.b2 { background:var(--pl); color:var(--p) !important }
+section { padding:36px 0; border-top:1px solid var(--line) }
+h2 { font-size:24px; margin:0 0 18px }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:0; margin:0; list-style:none; counter-reset:s }
+.steps li { background:var(--pl); border-radius:10px; padding:18px; counter-increment:s }
+.steps li::before { content:counter(s); display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--p); color:#fff; font-weight:800; margin-bottom:8px }
+.note { color:var(--mute); font-size:14.5px; margin-top:14px }
+h3.part { font-size:15px; color:var(--p); letter-spacing:.02em; margin:30px 0 10px }
+.card { display:grid; grid-template-columns:240px 1fr; gap:22px; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px }
+.steps li, .note { overflow-wrap:anywhere }
+.card > * { min-width:0 }
+.card .pic img { width:100%; border-radius:8px; display:block }
+.card .no { color:var(--p); font-weight:800; margin:0 }
+.card h4 { font-size:19px; margin:2px 0 8px; line-height:1.4 }
+.card .q { border-left:3px solid var(--p); padding-left:10px; margin:0 0 10px; color:var(--ink) }
+.chips span { display:inline-block; background:var(--pl); color:var(--p); font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:99px; margin:0 6px 6px 0 }
+.card ul { margin:6px 0 8px; padding-left:20px; font-size:15px }
+.card .prep { font-size:13.5px; color:var(--mute); margin:0 0 10px }
+.card .btns a { display:inline-block; margin:0 6px 6px 0; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px }
+.cell { position:relative } .cell pre { background:#0d1b3a; color:#fff; border-radius:10px; padding:58px 18px 18px; overflow-x:auto; font:14px/1.6 ui-monospace,Menlo,Consolas,monospace; margin:0 }
+.cell button { position:absolute; right:12px; top:12px; border:0; border-radius:8px; padding:8px 14px; background:var(--p); color:#fff; font:700 14px Pretendard,sans-serif; cursor:pointer }
+footer { padding:30px 0 50px; color:var(--mute); font-size:14px; border-top:1px solid var(--line) }
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; padding-top:36px } .hero img { max-width:220px }
+  .hero h1 { font-size:27px } .steps { grid-template-columns:1fr }
+  .card { grid-template-columns:1fr }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+  <div>
+    <div class="bar"></div>
+    <h1>한 줄씩 읽는<br><em>AI 파이썬</em><br>업무 자동화</h1>
+    <p class="sub">코딩 처음인 비전공 신입이 제미나이와 만드는 첫 포트폴리오</p>
+    <p class="by">이민호 · 이진범 지음</p>
+    <p class="cta"><a class="b1" href="https://colab.new">새 코랩 노트북 열기</a><a class="b2" href="https://github.com/eminoart/python-ai-automation/archive/refs/heads/main.zip">예제 전체 받기(ZIP)</a><a class="b2" href="https://github.com/eminoart/python-ai-automation">GitHub 저장소</a></p>
+  </div>
+  <img src="site/cover.jpg" alt="책 표지">
+</div></header>
+<main class="wrap">
+<section>
+  <h2>실습 순서</h2>
+  <ol class="steps"><li><b>0~6장</b>은 코랩에서 합니다. 새 노트북의 맨 첫 셀에 아래 <b>준비 셀</b>을 붙여 넣고 실행합니다.</li><li><b>7장부터</b>는 내 PC에서 합니다. <b>예제 전체 받기(ZIP)</b>로 내려받아 압축을 풉니다.</li><li>막히면 장 폴더의 정답 코드, 단계별 파일(<code>_steps/</code>)과 내 코드를 비교합니다.</li></ol>
+  <p class="note">ZIP은 <code>python-ai-automation-main</code> 폴더로 풀립니다. 책에서 <code>python-ai-automation/</code>이라고 부르는 폴더입니다. API 키가 없으면 <code>PRACTICE = True</code>(연습 모드)로 따라 할 수 있습니다. 키는 코랩 보안 비밀이나 <code>.env</code>에 넣고, 코드나 저장소에 넣지 않습니다.</p>
+</section>
+<section>
+  <h2>준비 셀</h2>
+  <p>0~6장에서 새 노트북마다 맨 첫 셀에 붙여 넣고 Shift+Enter로 실행합니다. 샘플을 받고 책과 같은 버전의 라이브러리를 설치합니다.</p>
+  <div class="cell"><button type="button" id="copy">복사</button><pre id="cell"># 책의 샘플 자료와 정답 코드를 내려받는다
+!git clone https://github.com/eminoart/python-ai-automation.git
+# 책과 같은 버전의 라이브러리를 설치한다
+!pip install -q pandas==3.1.2 google-genai==3.7.0 openpyxl==3.1.5
+# 샘플 자료를 받았는지 확인한다
+from pathlib import Path
+if Path(&quot;/content/python-ai-automation&quot;).exists():
+    print(&quot;샘플 폴더: 있음&quot;)
+else:
+    print(&quot;샘플 폴더: 없음(받기 실패, 위쪽 fatal: 줄을 확인)&quot;)
+# 설치된 버전을 출력한다(책과 같은 숫자면 설치 성공)
+from importlib.metadata import version
+print(&quot;pandas&quot;, version(&quot;pandas&quot;))
+print(&quot;google-genai&quot;, version(&quot;google-genai&quot;))
+print(&quot;openpyxl&quot;, version(&quot;openpyxl&quot;))
+print(&quot;준비 끝&quot;)</pre></div>
+</section>
+<section>
+  <h2>장별 실습</h2>
+  <h3 class="part">1부. 코랩에서 파이썬 익히기</h3><article class="card" id="ch00">
+  <div class="pic"><img src="site/divider-ch00.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">0장</p>
+    <h4>실습 환경: 설치 없이 첫 코드 실행하고, 오류는 제미나이에게 묻기</h4>
+    <p class="q">설치 하나 못 해도 오늘 첫 코드를 실행해 볼 수 있나요?</p>
+    <div class="chips"><span>print</span><span>문자열</span><span>오류 메시지 읽기</span></div>
+    <ul><li>코랩 노트북 00_시작.ipynb와 책의 샘플 자료</li><li>장마다 같은 환경을 맞추는 준비 셀</li><li>오류 메시지를 통째로 제미나이에게 묻는 습관</li></ul>
+    <p class="prep">코랩 · 브라우저, 구글 계정</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch00">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="ch01">
+  <div class="pic"><img src="site/divider-ch01.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">1장</p>
+    <h4>인턴 첫 업무: 공유 폴더 파일 ○개, 세지 말고 보고하기</h4>
+    <p class="q">공유 폴더 파일 31개, 손으로 세지 않고 보고할 수 있을까요?</p>
+    <div class="chips"><span>변수</span><span>리스트</span><span>for 반복문</span></div>
+    <ul><li>파일 이름과 크기를 한 줄씩 보여 주는 목록 셀</li><li>개수와 용량을 담은 보고 한 줄</li><li>목록을 하나씩 꺼내 처리하는 for 반복문</li></ul>
+    <p class="prep">코랩 · 구글 계정</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch01">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="ch02">
+  <div class="pic"><img src="site/divider-ch02.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">2장</p>
+    <h4>뒤섞인 파일을 종류별 폴더로 자동 정리하기</h4>
+    <p class="q">남의 파일도 섞인 폴더, 잘못 옮기지 않고 정리할 수 있을까요?</p>
+    <div class="chips"><span>조건문(if)</span><span>문자열 나누기</span><span>파일 옮기기</span></div>
+    <ul><li>확장자를 보고 문서·이미지·엑셀로 나누는 분류 셀</li><li>옮기기 전에 갈 곳부터 보여 주는 미리 보기 스위치</li><li>같은 이름 파일은 건너뛰는 안전장치</li></ul>
+    <p class="prep">코랩 · 구글 계정</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch02">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="ch03">
+  <div class="pic"><img src="site/divider-ch03.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">3장</p>
+    <h4>엑셀 매출 파일을 파이썬으로 열어 합계 내기</h4>
+    <p class="q">엑셀 합계와 시스템 숫자가 다를 때 어디부터 봐야 할까요?</p>
+    <div class="chips"><span>엑셀 읽기</span><span>형 변환</span><span>합계 검산</span></div>
+    <ul><li>빈 행과 글자 금액을 걸러 다시 더하는 검산 셀</li><li>총 매출과 거래 건수를 담은 두 줄 보고</li><li>엑셀로 할 일과 파이썬에 맡길 일을 가르는 기준</li></ul>
+    <p class="prep">코랩 · 구글 계정</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch03">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="ch04">
+  <div class="pic"><img src="site/divider-ch04.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">4장</p>
+    <h4>팀별 엑셀 5개를 합쳐 요약 보고서 한 번에 만들기</h4>
+    <p class="q">팀마다 따로 오는 엑셀 5개, 매달 복사해 붙여야 하나요?</p>
+    <div class="chips"><span>딕셔너리</span><span>함수</span><span>예외 처리</span><span>pandas</span></div>
+    <ul><li>담당자별·파일별 두 시트의 요약 엑셀 파일</li><li>다음 달에도 폴더만 바꿔 다시 쓰는 합치기 함수</li><li>열리지 않는 파일만 알리고 건너뛰는 예외 처리</li></ul>
+    <p class="prep">코랩 · 구글 계정</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch04">예제와 오류 안내 보기</a></p>
+  </div>
+</article><h3 class="part">2부. AI를 코드로 부르기</h3><article class="card" id="ch05">
+  <div class="pic"><img src="site/divider-ch05.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">5장</p>
+    <h4>내 코드에서 제미나이 부르기: 숫자를 주면 세 줄 보고가 온다</h4>
+    <p class="q">채팅 창에 붙여 넣지 않고 내 코드에서 AI에게 물을 수 있나요?</p>
+    <div class="chips"><span>Gemini API</span><span>API 키 관리</span><span>while 반복문</span></div>
+    <ul><li>질문을 넘기면 답을 돌려주는 ask_ai() 함수</li><li>코드 밖에 두는 API 키와 키 없이 따라 하는 연습 모드</li><li>총합은 코드로 확인하고 문장만 AI에 맡기는 세 줄 보고</li></ul>
+    <p class="prep">코랩 · API 키(없으면 연습 모드)</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch05">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="ch06">
+  <div class="pic"><img src="site/divider-ch06.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">6장</p>
+    <h4>문의 메일 30건을 AI로 한꺼번에 분류·요약하기</h4>
+    <p class="q">문의 30건을 AI에 맡겨도 결국 다 다시 읽어야 하지 않나요?</p>
+    <div class="chips"><span>프롬프트 템플릿</span><span>JSON</span><span>결과 검사</span></div>
+    <ul><li>배송·환불·제품 문의·기타로 나뉜 결과 엑셀</li><li>AI 답을 JSON으로 받아 규칙 밖 답을 거르는 검사</li><li>사람이 직접 읽을 문의만 골라 주는 [읽을 곳] 목록</li></ul>
+    <p class="prep">코랩 · API 키(없으면 연습 모드)</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch06">예제와 오류 안내 보기</a></p>
+  </div>
+</article><h3 class="part">3부. 내 PC에서 나만의 도구 완성하기</h3><article class="card" id="ch07">
+  <div class="pic"><img src="site/divider-ch07.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">7장</p>
+    <h4>내 PC로 이사하기: 설치가 막혀도 끝까지 가는 길(Windows·macOS)</h4>
+    <p class="q">회사 PC 설치가 막혀도 내 도구를 PC로 옮길 수 있을까요?</p>
+    <div class="chips"><span>가상환경</span><span>VS Code</span><span>.env</span></div>
+    <ul><li>Windows·macOS에서 같이 실행되는 프로젝트 폴더</li><li>도구들이 함께 쓰는 ai.py와 키를 담는 .env</li><li>설치가 막힐 때 IT 부서에 건넬 요청 목록</li></ul>
+    <p class="prep">내 PC · Windows·macOS 개인 PC, 예제 ZIP, API 키(없으면 연습 모드)</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch07">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="ch08">
+  <div class="pic"><img src="site/divider-ch08.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">8장</p>
+    <h4>거래처 명단으로 사람마다 다른 메일 초안 한꺼번에 만들기</h4>
+    <p class="q">이름과 금액만 다른 거래처 메일, 매번 복사해 고쳐야 하나요?</p>
+    <div class="chips"><span>본문 템플릿</span><span>.eml 파일</span><span>AI 첫인사</span></div>
+    <ul><li>명단 엑셀로 거래처마다 만드는 .eml 메일 초안</li><li>거래처 메모에 맞춰 제미나이가 쓰는 첫인사</li><li>읽을곳.txt로 확인한 뒤 사람이 보내는 흐름</li></ul>
+    <p class="prep">내 PC · 7장 프로젝트 폴더, 8장 예제 파일</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch08">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="ch09">
+  <div class="pic"><img src="site/divider-ch09.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <p class="no">9장</p>
+    <h4>만든 도구 하나로 묶기: 번호 메뉴, 그리고 말로 시키면 AI가 기능 고르기(에이전트로 가는 첫걸음)</h4>
+    <p class="q">만든 도구 넷을 동료가 혼자서도 골라 실행할 수 있을까요?</p>
+    <div class="chips"><span>함수 호출</span><span>실행 전 확인</span><span>로그</span></div>
+    <ul><li>python main.py 하나로 여는 업무 도구 메뉴</li><li>말로 요청하면 제미나이가 기능을 고르는 함수 호출</li><li>y를 눌러야 실행되는 확인 단계와 log.txt 기록</li></ul>
+    <p class="prep">내 PC · 8장 프로젝트 폴더, 9장 예제 파일</p>
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/ch09">예제와 오류 안내 보기</a></p>
+  </div>
+</article><h3 class="part">맺음말과 부록</h3><article class="card" id="epilogue" style="grid-template-columns:1fr">
+  
+  <div class="body">
+    <p class="no">맺음말</p>
+    <h4>포트폴리오 실전: README 틀과 .gitignore</h4>
+    
+    
+    
+    
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/epilogue">예제와 오류 안내 보기</a></p>
+  </div>
+</article><article class="card" id="appendix1" style="grid-template-columns:1fr">
+  
+  <div class="body">
+    <p class="no">부록 1</p>
+    <h4>예약 실행으로 매일 아침 자동으로</h4>
+    
+    
+    
+    
+    <p class="btns"><a class="b1" href="https://github.com/eminoart/python-ai-automation/tree/main/appendix1">예제와 오류 안내 보기</a></p>
+  </div>
+</article>
+</section>
+</main>
+<footer><div class="wrap">
+  샘플 자료는 가상 회사 바른생활의 자료로 만든 것입니다. 예제 코드와 샘플 자료는 MIT 라이선스입니다.<br>
+  © 2026 이민호, 이진범 · <a href="https://github.com/eminoart/python-ai-automation">github.com/eminoart/python-ai-automation</a>
+</div></footer>
+<script>
+const b = document.getElementById('copy');
+if (b) b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.getElementById('cell').textContent); b.textContent = '복사됨'; }
+  catch { getSelection().selectAllChildren(document.getElementById('cell')); b.textContent = '선택됨'; }
+  setTimeout(() => b.textContent = '복사', 1500);
+});
+</script>
+</body>
+</html>
